@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王品鮮控｜食材智慧盤點系統</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 登入畫面 -->
+  <section id="login" class="login">
+    <div class="login-card">
+      <div class="brand big"><span class="logo">鮮</span><div><b>王品鮮控</b><small>食材智慧盤點系統</small></div></div>
+      <label>門市
+        <select id="loginStore"></select>
+      </label>
+      <label>員工姓名
+        <input id="loginName" type="text" placeholder="例如：王小明" value="王小明">
+      </label>
+      <label>職位
+        <select id="loginRole">
+          <option>門市店長</option>
+          <option>廚房人員</option>
+          <option>品牌主管</option>
+        </select>
+      </label>
+      <button id="loginBtn" class="btn primary wide">登入系統</button>
+      <p class="hint">展示版：不需密碼，資料只存在這台電腦的瀏覽器中</p>
+    </div>
+  </section>
+
+  <!-- 主畫面 -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo">鮮</span><div><b>王品鮮控</b><small>食材智慧盤點系統</small></div></div>
+      <div class="who"><span id="whoStore"></span><span id="whoName"></span><button id="logoutBtn" class="btn ghost small">登出</button></div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button data-view="home" class="active">首頁總覽</button>
+      <button data-view="count">食材盤點</button>
+      <button data-view="receive">進貨登記</button>
+      <button data-view="waste">報廢登記</button>
+      <button data-view="order">叫貨建議</button>
+      <button data-view="report">報表分析</button>
+    </nav>
+
+    <main id="view" class="view"></main>
+
+    <footer class="foot">
+      <span>資訊管理導論個案報告｜第十三組｜展示用系統</span>
+      <button id="resetBtn" class="btn ghost small">重設展示資料</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
